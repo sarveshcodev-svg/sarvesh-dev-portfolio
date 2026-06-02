@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ─── */
+:root {
+  --bg: #030303;
+  --fg: #f4f4f5;
+  --muted: #888888;
+  --border: rgba(255, 255, 255, 0.05);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --card-bg: rgba(255, 255, 255, 0.02);
+  --accent: #ffffff;
+  --selection-bg: #f4f4f5;
+  --selection-fg: #030303;
+  --noise-opacity: 0.03;
+}
+
+[data-theme="light"] {
+  --bg: #f5f3f0;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --border: rgba(0, 0, 0, 0.06);
+  --border-hover: rgba(0, 0, 0, 0.15);
+  --card-bg: rgba(0, 0, 0, 0.02);
+  --accent: #1a1a1a;
+  --selection-bg: #1a1a1a;
+  --selection-fg: #f5f3f0;
+  --noise-opacity: 0.02;
+}
+
+@layer base {
+  * {
+    cursor: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.5s ease, color 0.4s ease;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+}
+
+/* ─── Noise overlay ─── */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--noise-opacity);
+  background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  transition: opacity 0.5s ease;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─── Section label ─── */
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  opacity: 0.4;
+  font-weight: 500;
+}
+
+/* ─── Nav link ─── */
+.nav-link {
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+.nav-link:hover {
+  opacity: 0.5;
+}
+
+/* ─── Service rows ─── */
+.service-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s ease;
+}
+.service-row:first-child {
+  border-top: 1px solid var(--border);
+}
+.service-row:hover {
+  border-color: var(--border-hover);
+}
+
+/* ─── Note rows ─── */
+.note-row {
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s ease;
+}
+.note-row:first-child {
+  border-top: 1px solid var(--border);
+}
+.note-row:hover {
+  border-color: var(--border-hover);
+}
+
+/* ─── Tags ─── */
+.tag {
+  font-size: 0.75rem;
+  color: var(--muted);
+  opacity: 0.4;
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+/* ─── Image clip ─── */
+.clip-path-reveal {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+}
+
+/* ─── Timeline ─── */
+.timeline-item {
+  position: relative;
+  padding-left: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.4;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 1rem;
+  width: 1px;
+  height: calc(100% - 0.5rem);
+  background: var(--border);
+}
+
+.timeline-item:last-child::after {
+  display: none;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* ─── Testimonial rows ─── */
+.testimonial-row {
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 0;
+  transition: border-color 0.3s ease;
+}
+.testimonial-row:first-child {
+  border-top: 1px solid var(--border);
+}
+.testimonial-row:hover {
+  border-color: var(--border-hover);
+}
+
+/* ─── Contact form ─── */
+.form-group {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.form-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: var(--border-hover);
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+  opacity: 0.3;
+}
+
+.form-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  opacity: 0.4;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.form-error {
+  font-size: 0.7rem;
+  color: #c47272;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.form-error.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+.form-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  padding: 0.75rem 2rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  transition: border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.form-button:hover {
+  border-color: var(--border-hover);
+}
+
+.form-button:disabled {
+  opacity: 0.3;
+}
+
+/* ─── Theme toggle ─── */
+.theme-toggle {
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  color: var(--fg);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  opacity: 1;
+}
