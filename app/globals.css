@@ -134,6 +134,46 @@
   border-radius: 9999px;
 }
 
+/* ─── Hero portrait ─── */
+.hero-portrait-wrap {
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 60% 55%,
+    black 40%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 60% 55%,
+    black 40%,
+    transparent 100%
+  );
+}
+
+.hero-portrait {
+  opacity: 0.55;
+  filter: brightness(1.4) contrast(1.1);
+  mix-blend-mode: luminosity;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+[data-theme="light"] .hero-portrait-wrap {
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 65% at 55% 55%,
+    black 35%,
+    transparent 95%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 65% at 55% 55%,
+    black 35%,
+    transparent 95%
+  );
+}
+
+[data-theme="light"] .hero-portrait {
+  opacity: 0.7;
+  filter: brightness(1.8) contrast(0.85) grayscale(0.3) sepia(0.15);
+  mix-blend-mode: multiply;
+}
+
 /* ─── Image clip ─── */
 .clip-path-reveal {
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);

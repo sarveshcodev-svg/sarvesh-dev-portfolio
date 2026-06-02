@@ -35,12 +35,12 @@ export default function Home() {
       {/* Hero */}
       <section className="h-screen w-full flex flex-col justify-end px-6 md:px-24 pb-24 relative overflow-hidden">
         {/* Portrait overlay */}
-        <div className="absolute right-0 bottom-0 w-[45vw] md:w-[30vw] h-[85vh] pointer-events-none select-none z-0">
+        <div className="absolute right-0 bottom-0 w-[45vw] md:w-[30vw] h-[85vh] pointer-events-none select-none z-0 hero-portrait-wrap">
           <Image
             src="/images/hero-portrait.png"
             alt="Sarvesh Sharma"
             fill
-            className="object-contain object-bottom opacity-50 md:opacity-60 brightness-[1.3]"
+            className="object-contain object-bottom hero-portrait"
             priority
           />
         </div>
